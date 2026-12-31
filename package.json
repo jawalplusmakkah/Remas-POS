@@ -1,0 +1,44 @@
+{
+  "name": "invoice-pos",
+  "productName": "Remas POS",
+  "version": "1.1.0",
+  "description": "Offline POS and invoice system",
+  "author": "Remas Electronics Store",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.remas.pos",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "ar"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Remas-POS-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Remas-POS-Portable.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  }
+}
